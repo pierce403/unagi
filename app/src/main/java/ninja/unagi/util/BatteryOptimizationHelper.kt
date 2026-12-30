@@ -24,8 +24,12 @@ object BatteryOptimizationHelper {
     if (!canRequestExemption()) {
       return null
     }
+    val batterySettingsIntent = Intent(Settings.ACTION_IGNORE_BATTERY_OPTIMIZATION_SETTINGS)
+    if (batterySettingsIntent.resolveActivity(context.packageManager) != null) {
+      return batterySettingsIntent
+    }
     return Intent(
-      Settings.ACTION_REQUEST_IGNORE_BATTERY_OPTIMIZATIONS,
+      Settings.ACTION_APPLICATION_DETAILS_SETTINGS,
       Uri.parse("package:${context.packageName}")
     )
   }

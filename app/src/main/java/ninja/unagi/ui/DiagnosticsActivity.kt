@@ -38,6 +38,7 @@ class DiagnosticsActivity : AppCompatActivity() {
 
   override fun onCreate(savedInstanceState: Bundle?) {
     super.onCreate(savedInstanceState)
+    WindowInsetsHelper.applyEdgeToEdge(this)
     binding = ActivityDiagnosticsBinding.inflate(layoutInflater)
     setContentView(binding.root)
 

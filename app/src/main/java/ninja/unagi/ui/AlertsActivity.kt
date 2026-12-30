@@ -42,6 +42,7 @@ class AlertsActivity : AppCompatActivity() {
 
   override fun onCreate(savedInstanceState: Bundle?) {
     super.onCreate(savedInstanceState)
+    WindowInsetsHelper.applyEdgeToEdge(this)
     binding = ActivityAlertsBinding.inflate(layoutInflater)
     setContentView(binding.root)
 
@@ -49,6 +50,7 @@ class AlertsActivity : AppCompatActivity() {
     supportActionBar?.setDisplayHomeAsUpEnabled(true)
     WindowInsetsHelper.applyToolbarInsets(binding.toolbar)
     WindowInsetsHelper.applyBottomInsets(binding.alertRulesList)
+    WindowInsetsHelper.applyFabInsets(binding.addAlertFab)
     WindowInsetsHelper.requestApplyInsets(binding.root)
 
     adapter = AlertRuleAdapter(

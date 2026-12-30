@@ -12,7 +12,7 @@ import androidx.core.content.ContextCompat
 import ninja.unagi.util.DebugLog
 
 object SdrUsbDetector {
-  const val ACTION_USB_PERMISSION = "ninja.unagi.USB_PERMISSION"
+  const val ACTION_USB_PERMISSION = "tech.titor.unagi.USB_PERMISSION"
 
   private val KNOWN_DEVICES = setOf(
     0x0BDA to 0x2838,  // RTL2832U (Nooelec NESDR SMArt v5 and most RTL-SDR dongles)

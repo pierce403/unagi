@@ -7,6 +7,10 @@
 *.iml
 .DS_Store
 local.properties
+keystore.properties
+*.jks
+*.keystore
+*.pem
 thingalert_ui.xml
 
 # Dev screenshots and QA artifacts (keep out of repo root)

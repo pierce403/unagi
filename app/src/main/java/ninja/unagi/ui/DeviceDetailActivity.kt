@@ -83,6 +83,7 @@ class DeviceDetailActivity : AppCompatActivity() {
 
   override fun onCreate(savedInstanceState: Bundle?) {
     super.onCreate(savedInstanceState)
+    WindowInsetsHelper.applyEdgeToEdge(this)
     binding = ActivityDeviceDetailBinding.inflate(layoutInflater)
     setContentView(binding.root)
 

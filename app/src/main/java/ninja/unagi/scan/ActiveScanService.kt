@@ -1,5 +1,6 @@
 package ninja.unagi.scan
 
+import android.app.ForegroundServiceStartNotAllowedException
 import android.app.NotificationChannel
 import android.app.NotificationManager
 import android.app.PendingIntent
@@ -9,6 +10,7 @@ import android.content.Intent
 import android.content.pm.ServiceInfo
 import android.os.Build
 import android.os.IBinder
+import android.util.Log
 import androidx.core.app.NotificationCompat
 import androidx.core.content.ContextCompat
 import kotlinx.coroutines.CoroutineScope
@@ -26,6 +28,7 @@ import kotlinx.coroutines.launch
 import ninja.unagi.R
 import ninja.unagi.ThingAlertApp
 import ninja.unagi.sdr.SdrState
+import ninja.unagi.util.DebugLog
 
 @OptIn(FlowPreview::class)
 class ContinuousScanService : Service() {
@@ -52,7 +55,10 @@ class ContinuousScanService : Service() {
 
       ACTION_START -> {
         ContinuousScanPreferences.setEnabled(this, true)
-        startForegroundNotification()
+        if (!startForegroundNotification()) {
+          stopContinuousScanning()
+          return START_NOT_STICKY
+        }
         ensureScanLoop()
         app.sdrController.startSdr()
       }
@@ -154,17 +160,40 @@ class ContinuousScanService : Service() {
     stopSelf()
   }
 
-  private fun startForegroundNotification() {
+  private fun startForegroundNotification(): Boolean {
     val notification = buildNotification()
-    if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) {
-      startForeground(
-        NOTIFICATION_ID,
-        notification,
-        ServiceInfo.FOREGROUND_SERVICE_TYPE_CONNECTED_DEVICE
+    return try {
+      if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) {
+        startForeground(
+          NOTIFICATION_ID,
+          notification,
+          ServiceInfo.FOREGROUND_SERVICE_TYPE_CONNECTED_DEVICE
+        )
+      } else {
+        @Suppress("DEPRECATION")
+        startForeground(NOTIFICATION_ID, notification)
+      }
+      true
+    } catch (e: SecurityException) {
+      DebugLog.log(
+        "Unable to start connectedDevice foreground service (missing Bluetooth permission): ${e.message}",
+        level = Log.WARN
       )
-    } else {
-      @Suppress("DEPRECATION")
-      startForeground(NOTIFICATION_ID, notification)
+      app.scanController.refreshState()
+      false
+    } catch (e: IllegalStateException) {
+      if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S && e is ForegroundServiceStartNotAllowedException) {
+        DebugLog.log(
+          "Foreground service launch blocked by OS background restrictions: ${e.message}",
+          level = Log.WARN
+        )
+      } else {
+        DebugLog.log(
+          "Foreground service start failed: ${e.message}",
+          level = Log.WARN
+        )
+      }
+      false
     }
   }
 
@@ -257,8 +286,8 @@ class ContinuousScanService : Service() {
   }
 
   companion object {
-    private const val ACTION_START = "ninja.unagi.action.START_CONTINUOUS_SCAN"
-    private const val ACTION_STOP = "ninja.unagi.action.STOP_CONTINUOUS_SCAN"
+    private const val ACTION_START = "tech.titor.unagi.action.START_CONTINUOUS_SCAN"
+    private const val ACTION_STOP = "tech.titor.unagi.action.STOP_CONTINUOUS_SCAN"
     private const val CHANNEL_ID = "active_scan_service_status"
     private const val NOTIFICATION_ID = 4101
     private const val REQUEST_OPEN_APP = 4102

@@ -1,0 +1,5 @@
+Initial Google Play release (0.2.33):
+• Updated for Android 16 (targetSdk 36) with full edge-to-edge display and cutout inset support across all screens.
+• Streamlined permissions: removed unused internet, background location, and restricted battery exemption permissions.
+• Hardened continuous foreground scanning and boot behavior against OS permission/FGS restrictions.
+• Enabled R8 release optimization and adaptive monochrome launcher icon support.

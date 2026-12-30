@@ -24,12 +24,14 @@ class AffinityImportActivity : AppCompatActivity() {
 
   override fun onCreate(savedInstanceState: Bundle?) {
     super.onCreate(savedInstanceState)
+    WindowInsetsHelper.applyEdgeToEdge(this)
     binding = ActivityAffinityImportBinding.inflate(layoutInflater)
     setContentView(binding.root)
 
     setSupportActionBar(binding.toolbar)
     supportActionBar?.setDisplayHomeAsUpEnabled(true)
     WindowInsetsHelper.applyToolbarInsets(binding.toolbar)
+    WindowInsetsHelper.applyBottomInsets(binding.importContent)
     WindowInsetsHelper.requestApplyInsets(binding.root)
 
     val uri = intent.data

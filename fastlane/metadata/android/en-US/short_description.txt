@@ -1,0 +1,1 @@
+Local Bluetooth scanner, diagnostics, and alerts — encrypted on-device.

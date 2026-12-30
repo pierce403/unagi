@@ -1,0 +1,28 @@
+Unagi is a local-first Bluetooth Low Energy (BLE) and Classic Bluetooth scanner, inspector, and diagnostics utility for Android. Discover nearby wireless devices, inspect advertised identifiers and signal strength, review durable sighting timelines, and keep every observation stored strictly on your device.
+
+KEY FEATURES
+
+• BLE & Classic Bluetooth Scanning
+Scan nearby Bluetooth advertisements on demand or enable transparent continuous scanning with a persistent foreground status notification and one-tap Stop control.
+
+• Passive Device Classification & Inspector
+View advertised names, RSSI signal statistics, transport details, Bluetooth SIG company IDs, service UUIDs, and IEEE OUI vendor lookups. Tap any device to inspect its sighting timeline, add short personal notes, star important hardware, or export structured JSON.
+
+• Custom Local Alert Rules
+Create audible and visual alert rules matching an OUI prefix, full MAC address, Bluetooth name, name prefix, or company-ID + service-UUID advertisement pair. Choose emoji labels and distinct alert sound presets.
+
+• Opt-In Active BLE Queries
+Manually trigger read-only Bluetooth GATT queries for the public Device Information Service (manufacturer, model, firmware, hardware revision) on eligible nearby BLE peripherals—disabled by default and never executed automatically.
+
+• Encrypted Offline Team Sharing (Affinity Groups)
+Share selected device sightings or alert rules with trusted teammates via encrypted .unagi file bundles (AES-256-GCM with HKDF-SHA256 and Android Keystore key wrapping). No servers, accounts, or cloud relays are required.
+
+• Built-In Scan Diagnostics
+Inspect scan startup outcomes, BLE/Classic callback metrics, permission states, and Compatibility Mode directly in the app.
+
+PRIVACY BY DESIGN
+
+• 100% local-first: zero cloud sync, zero analytics, zero ads, and zero user accounts.
+• Encrypted at rest: your local SQLite history database is encrypted with SQLCipher and protected by Android Keystore.
+• Transparent operation: scanning status is always visible in-app and in the Android notification shade when continuous scanning is active.
+• No GPS tracking: Android requires Location permission only to receive unfiltered BLE advertisements—Unagi never reads GPS coordinates or tracks your location.

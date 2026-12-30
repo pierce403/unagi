@@ -1,5 +1,6 @@
 package ninja.unagi.group
 
+import android.os.Build
 import android.security.keystore.KeyGenParameterSpec
 import android.security.keystore.KeyProperties
 import android.util.Base64
@@ -23,6 +24,8 @@ import javax.crypto.KeyAgreement
 object EcdhKeyManager {
   private const val ANDROID_KEYSTORE = "AndroidKeyStore"
 
+  fun isSupported(): Boolean = Build.VERSION.SDK_INT >= Build.VERSION_CODES.S
+
   private fun aliasFor(groupId: String, memberId: String): String =
     "unagi_ecdh_${groupId}_${memberId}"
 
@@ -30,6 +33,9 @@ object EcdhKeyManager {
    * Generate a P-256 ECDH keypair in Keystore and return the public key as Base64.
    */
   fun generateKeypair(groupId: String, memberId: String): String {
+    if (Build.VERSION.SDK_INT < Build.VERSION_CODES.S) {
+      throw UnsupportedOperationException("Android Keystore ECDH requires Android 12 or higher")
+    }
     val alias = aliasFor(groupId, memberId)
     val keyStore = KeyStore.getInstance(ANDROID_KEYSTORE)
     keyStore.load(null)

@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#05070d">
+  <title>Privacy Policy — Unagi | Titor Technologies</title>
+  <meta name="description" content="Privacy Policy for Unagi by Titor Technologies. Local-first Android Bluetooth scanner with encrypted on-device storage and zero cloud telemetry.">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <style>
+    :root {
+      --bg: #05070d;
+      --surface: #0c1220;
+      --ink: #f4f8ff;
+      --ink-soft: #9cb4d6;
+      --blue: #1594ff;
+      --cyan: #53e1ff;
+      --line: rgba(83, 225, 255, 0.22);
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: linear-gradient(180deg, #08101d 0%, var(--bg) 60%);
+      color: var(--ink);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      line-height: 1.65;
+    }
+    main {
+      max-width: 780px;
+      margin: 0 auto;
+      padding: 2.5rem 1.25rem 4rem;
+    }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 20px;
+      padding: 2rem;
+    }
+    h1 {
+      margin: 0 0 0.5rem;
+      font-size: 2rem;
+      color: #ffffff;
+    }
+    .meta {
+      color: var(--cyan);
+      font-size: 0.95rem;
+      margin-bottom: 1.5rem;
+    }
+    h2 {
+      margin-top: 2rem;
+      margin-bottom: 0.6rem;
+      font-size: 1.2rem;
+      color: var(--cyan);
+    }
+    p, li {
+      color: var(--ink-soft);
+    }
+    strong { color: var(--ink); }
+    code {
+      background: rgba(83, 225, 255, 0.1);
+      color: var(--ink);
+      padding: 0.1rem 0.35rem;
+      border-radius: 4px;
+      font-size: 0.9em;
+    }
+    a { color: var(--cyan); }
+    .back {
+      display: inline-block;
+      margin-bottom: 1.25rem;
+      text-decoration: none;
+      font-weight: 600;
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <a class="back" href="/">&larr; Back to unagi.ninja</a>
+    <article class="card">
+      <h1>Privacy Policy for Unagi</h1>
+      <div class="meta">
+        <strong>Effective Date:</strong> December 30, 2026 &middot;
+        <strong>Publisher:</strong> Titor Technologies &middot;
+        <strong>App:</strong> Unagi (<code>tech.titor.unagi</code>) &middot;
+        <strong>Contact:</strong> <a href="mailto:pierce403@gmail.com">pierce403@gmail.com</a>
+      </div>
+
+      <p>
+        Unagi is a local-first Android Bluetooth scanner and situational-awareness utility developed by
+        <strong>Titor Technologies</strong>. All device observations, alert rules, and sharing keys stay locally on your device.
+        No data leaves your device unless you explicitly export or share it.
+      </p>
+
+      <h2>1. Data Collected or Shared with Third Parties</h2>
+      <ul>
+        <li><strong>Data collected by Titor Technologies:</strong> None.</li>
+        <li><strong>Data shared with third parties:</strong> None.</li>
+        <li><strong>Third-party analytics, crash reporting, or advertising SDKs:</strong> None.</li>
+        <li><strong>User accounts or cloud sync:</strong> None.</li>
+      </ul>
+
+      <h2>2. Data Stored Locally on Your Device</h2>
+      <p>
+        Unagi stores operational data solely in a local database encrypted at rest using SQLCipher and an Android Keystore-protected key:
+      </p>
+      <ul>
+        <li>Nearby Bluetooth device sightings (timestamps, RSSI signal strength, advertised names, manufacturer/service identifiers, and passive vendor classification hints)</li>
+        <li>Derived summary records (first seen, last seen, observation and sighting counts, optional user notes, and starred flags)</li>
+        <li>Custom alert rules and local match timestamps</li>
+        <li>Opt-in active BLE query results (Device Information Service fields queried only when manually triggered by you)</li>
+        <li>Affinity Group keys and observation bundles imported by you</li>
+      </ul>
+      <p>
+        By default, sighting history is pruned automatically after 30 days. You can delete individual items, delete groups,
+        or clear all application data at any time through Android system settings.
+      </p>
+
+      <h2>3. Permissions &amp; Why Unagi Requests Them</h2>
+      <ul>
+        <li><strong>Bluetooth (<code>BLUETOOTH_SCAN</code>, <code>BLUETOOTH_CONNECT</code>, and legacy Bluetooth permissions on Android 11 and below):</strong> Required to scan nearby Bluetooth Low Energy (BLE) and Classic Bluetooth advertisements and to perform opt-in manual Device Information Service (GATT) reads.</li>
+        <li><strong>Location (<code>ACCESS_FINE_LOCATION</code>, <code>ACCESS_COARSE_LOCATION</code>):</strong> Required by Android solely so Bluetooth scans can receive unfiltered BLE beacon advertisements (including on Android 11 and below, where Android also requires system Location Services to be enabled for BLE scanning). Unagi <strong>does not</strong> read GPS coordinates, <strong>does not</strong> use Fused Location, <strong>does not</strong> request background location permission, and <strong>does not</strong> record or transmit your geographic location.</li>
+        <li><strong>Notifications (<code>POST_NOTIFICATIONS</code>) &amp; Foreground Service (<code>FOREGROUND_SERVICE_CONNECTED_DEVICE</code>):</strong> Used to display a persistent, user-visible status notification whenever you enable continuous scanning, and to display local alert notifications when a configured rule matches.</li>
+        <li><strong>USB Host (optional):</strong> Used only if you connect a supported USB Software-Defined Radio (SDR) receiver to observe local 433/315 MHz TPMS telemetry on-device.</li>
+        <li><strong>Biometric / Device Credential (local only):</strong> Used solely to confirm your device PIN, pattern, or biometric before exporting encrypted Affinity Group bundles or copying a group key. Biometric data is handled exclusively by Android and never accessed by Unagi.</li>
+        <li><strong>Network Access:</strong> Unagi does not request <code>INTERNET</code> permission in the Google Play release and makes no outbound internet connections.</li>
+      </ul>
+
+      <h2>4. Explicit Exports &amp; Affinity Group Sharing</h2>
+      <ul>
+        <li><strong>Device JSON export:</strong> Only occurs when you manually tap Copy, Save, or Share on a device details screen.</li>
+        <li><strong>Affinity Groups (<code>.unagi</code> bundles):</strong> Optional, manual team sharing via encrypted <code>.unagi</code> ZIP files. Payloads are encrypted with AES-256-GCM using keys derived via HKDF-SHA256 from an Android Keystore-wrapped group key (and P-256 ECDH where supported). No server or cloud relay is involved.</li>
+      </ul>
+
+      <h2>5. Children&apos;s Privacy</h2>
+      <p>
+        Unagi is a technical Bluetooth diagnostics and situational-awareness utility intended for general/adult audiences and is not directed to children under 13.
+      </p>
+
+      <h2>6. Changes &amp; Contact</h2>
+      <p>
+        Updates to this Privacy Policy will be published at <a href="https://unagi.ninja/privacy">https://unagi.ninja/privacy</a>.
+        Questions about Unagi or this policy may be directed to Titor Technologies at
+        <a href="mailto:pierce403@gmail.com">pierce403@gmail.com</a>.
+      </p>
+    </article>
+  </main>
+</body>
+</html>

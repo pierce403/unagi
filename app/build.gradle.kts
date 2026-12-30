@@ -1,26 +1,75 @@
+import java.io.File
+import java.util.Properties
+
 plugins {
   id("com.android.application")
   id("org.jetbrains.kotlin.android")
   id("kotlin-kapt")
 }
 
+val keystorePropertiesFile = rootProject.file("keystore.properties")
+val keystoreProperties = Properties().apply {
+  if (keystorePropertiesFile.exists()) {
+    keystorePropertiesFile.inputStream().use { load(it) }
+  }
+}
+
+fun signingProperty(propKey: String, envKey: String): String? {
+  return (keystoreProperties.getProperty(propKey) ?: System.getenv(envKey))
+    ?.trim()
+    ?.takeIf { it.isNotEmpty() }
+}
+
+val releaseStoreFilePath = signingProperty("storeFile", "UNAGI_KEYSTORE_FILE")
+val releaseStorePassword = signingProperty("storePassword", "UNAGI_KEYSTORE_PASSWORD")
+val releaseKeyAlias = signingProperty("keyAlias", "UNAGI_KEY_ALIAS")
+val releaseKeyPassword = signingProperty("keyPassword", "UNAGI_KEY_PASSWORD")
+val resolvedReleaseStoreFile = releaseStoreFilePath?.let { path ->
+  val direct = File(path)
+  if (direct.isAbsolute) direct else rootProject.file(path)
+}
+val hasReleaseSigning = resolvedReleaseStoreFile != null &&
+  resolvedReleaseStoreFile.exists() &&
+  releaseStorePassword != null &&
+  releaseKeyAlias != null &&
+  releaseKeyPassword != null
+
 android {
   namespace = "ninja.unagi"
-  compileSdk = 35
+  compileSdk = 36
+  ndkVersion = "28.2.13676358"
 
   defaultConfig {
-    applicationId = "ninja.unagi"
+    applicationId = "tech.titor.unagi"
     minSdk = 24
-    targetSdk = 35
-    versionCode = 42
-    versionName = "0.2.32"
+    targetSdk = 36
+    versionCode = 43
+    versionName = "0.2.33"
 
     testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
   }
 
+  signingConfigs {
+    if (hasReleaseSigning) {
+      create("release") {
+        storeFile = resolvedReleaseStoreFile
+        storePassword = releaseStorePassword
+        keyAlias = releaseKeyAlias
+        keyPassword = releaseKeyPassword
+      }
+    }
+  }
+
   buildTypes {
     release {
-      isMinifyEnabled = false
+      isMinifyEnabled = true
+      isShrinkResources = true
+      if (hasReleaseSigning) {
+        signingConfig = signingConfigs.getByName("release")
+      }
+      ndk {
+        debugSymbolLevel = "SYMBOL_TABLE"
+      }
       proguardFiles(
         getDefaultProguardFile("proguard-android-optimize.txt"),
         "proguard-rules.pro"

@@ -42,6 +42,7 @@ class AffinityGroupsActivity : AppCompatActivity() {
 
   override fun onCreate(savedInstanceState: Bundle?) {
     super.onCreate(savedInstanceState)
+    WindowInsetsHelper.applyEdgeToEdge(this)
     binding = ActivityAffinityGroupsBinding.inflate(layoutInflater)
     setContentView(binding.root)
 
@@ -50,6 +51,7 @@ class AffinityGroupsActivity : AppCompatActivity() {
     supportActionBar?.title = getString(R.string.affinity_groups)
     WindowInsetsHelper.applyToolbarInsets(binding.toolbar)
     WindowInsetsHelper.applyBottomInsets(binding.groupsList)
+    WindowInsetsHelper.applyFabInsets(binding.addGroupFab)
     WindowInsetsHelper.requestApplyInsets(binding.root)
 
     adapter = AffinityGroupAdapter { group ->
@@ -138,8 +140,12 @@ class AffinityGroupsActivity : AppCompatActivity() {
         keyEpoch = 1,
         sharingConfigJson = config.toJson()
       )
-      // Generate ECDH keypair for this member
-      val publicKeyBase64 = EcdhKeyManager.generateKeypair(groupId, memberId)
+      // Generate ECDH keypair for this member when supported by Android Keystore (API 31+)
+      val publicKeyBase64 = if (EcdhKeyManager.isSupported()) {
+        EcdhKeyManager.generateKeypair(groupId, memberId)
+      } else {
+        null
+      }
 
       repository.createGroup(group)
       repository.addMember(
@@ -230,8 +236,12 @@ class AffinityGroupsActivity : AppCompatActivity() {
         val memberId = UUID.randomUUID().toString()
         val config = GroupSharingConfig()
 
-        // Generate ECDH keypair for this member
-        val publicKeyBase64 = EcdhKeyManager.generateKeypair(groupId, memberId)
+        // Generate ECDH keypair for this member when supported by Android Keystore (API 31+)
+        val publicKeyBase64 = if (EcdhKeyManager.isSupported()) {
+          EcdhKeyManager.generateKeypair(groupId, memberId)
+        } else {
+          null
+        }
         // Read creator's public key from share payload
         val creatorPublicKey = if (obj.has("pk")) obj.getString("pk") else null
 

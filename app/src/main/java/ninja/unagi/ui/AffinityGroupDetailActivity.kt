@@ -40,6 +40,7 @@ class AffinityGroupDetailActivity : AppCompatActivity() {
 
   override fun onCreate(savedInstanceState: Bundle?) {
     super.onCreate(savedInstanceState)
+    WindowInsetsHelper.applyEdgeToEdge(this)
     binding = ActivityAffinityGroupDetailBinding.inflate(layoutInflater)
     setContentView(binding.root)
 

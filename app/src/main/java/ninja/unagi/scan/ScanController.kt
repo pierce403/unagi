@@ -1098,7 +1098,8 @@ class ScanController(
     val identity = ObservedIdentityResolver.forClassic(
       systemName = systemName
     )
-    val addressInsight = PassiveAddressResolver.resolve(address, BluetoothDevice.ADDRESS_TYPE_PUBLIC)
+    val publicAddressType = classicPublicAddressType()
+    val addressInsight = PassiveAddressResolver.resolve(address, publicAddressType)
     val bluetoothClass = safeBluetoothClass(device)
     val deviceType = safeDeviceType(device)
     val bondState = safeBondState(device)
@@ -1164,7 +1165,7 @@ class ScanController(
       normalizedAddress = addressInsight.normalizedAddress,
       addressType = addressInsight.addressType.metadataValue,
       addressTypeLabel = addressInsight.addressType.label,
-      rawAndroidAddressType = BluetoothDevice.ADDRESS_TYPE_PUBLIC,
+      rawAndroidAddressType = publicAddressType,
       deviceType = deviceType,
       deviceTypeLabel = formatDeviceType(deviceType),
       bondState = bondState,
@@ -1185,6 +1186,14 @@ class ScanController(
     )
 
     observationRecorder.record(input, diagnosticsSessionId)
+  }
+
+  private fun classicPublicAddressType(): Int {
+    return if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
+      BluetoothDevice.ADDRESS_TYPE_PUBLIC
+    } else {
+      0
+    }
   }
 
   private fun safeName(device: BluetoothDevice): String? {

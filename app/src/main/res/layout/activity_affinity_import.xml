@@ -22,11 +22,18 @@
     android:layout_height="1dp"
     android:background="@color/thingalert_stroke_soft" />
 
-  <LinearLayout
+  <ScrollView
+    android:id="@+id/importContent"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:orientation="vertical"
-    android:padding="16dp">
+    android:clipToPadding="false"
+    android:fillViewport="true">
+
+    <LinearLayout
+      android:layout_width="match_parent"
+      android:layout_height="wrap_content"
+      android:orientation="vertical"
+      android:padding="16dp">
 
     <com.google.android.material.card.MaterialCardView
       android:layout_width="match_parent"
@@ -76,5 +83,6 @@
       android:layout_height="wrap_content"
       android:layout_marginTop="16dp"
       android:text="@string/import_data" />
-  </LinearLayout>
+    </LinearLayout>
+  </ScrollView>
 </LinearLayout>

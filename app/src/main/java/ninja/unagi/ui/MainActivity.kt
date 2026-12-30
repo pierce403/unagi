@@ -70,26 +70,6 @@ class MainActivity : AppCompatActivity() {
     val granted = result.values.all { it }
     DebugLog.log("Permission results: $result")
     if (granted) {
-      if (
-        continuousScanningEnabled &&
-        PermissionsHelper.requiresBackgroundLocationForContinuousScan() &&
-        !PermissionsHelper.hasBackgroundLocationPermission(this)
-      ) {
-        requestBackgroundLocationPermission()
-      } else {
-        handleStartScan()
-      }
-    } else {
-      viewModel.refreshPreflightState()
-    }
-  }
-
-  private val backgroundLocationPermissionLauncher = registerForActivityResult(
-    ActivityResultContracts.RequestPermission()
-  ) { granted ->
-    permissionRequestInFlight = false
-    DebugLog.log("Background location permission result: $granted")
-    if (granted) {
       handleStartScan()
     } else {
       viewModel.refreshPreflightState()
@@ -128,6 +108,7 @@ class MainActivity : AppCompatActivity() {
 
   override fun onCreate(savedInstanceState: Bundle?) {
     super.onCreate(savedInstanceState)
+    WindowInsetsHelper.applyEdgeToEdge(this)
     binding = ActivityMainBinding.inflate(layoutInflater)
     setContentView(binding.root)
 
@@ -143,6 +124,7 @@ class MainActivity : AppCompatActivity() {
     }
 
     WindowInsetsHelper.applyToolbarInsets(binding.toolbar)
+    WindowInsetsHelper.applyHorizontalInsets(binding.deviceGroupScroll)
     WindowInsetsHelper.applyBottomInsets(binding.deviceList)
     WindowInsetsHelper.applyVerticalInsets(binding.filterDrawerContent)
     WindowInsetsHelper.requestApplyInsets(binding.root)
@@ -546,31 +528,12 @@ class MainActivity : AppCompatActivity() {
       }
     DebugLog.log("Requesting permissions: $permissions")
     if (permissions.isEmpty()) {
-      if (
-        continuousScanningEnabled &&
-        PermissionsHelper.requiresBackgroundLocationForContinuousScan() &&
-        !PermissionsHelper.hasBackgroundLocationPermission(this)
-      ) {
-        requestBackgroundLocationPermission()
-      } else {
-        viewModel.refreshPreflightState()
-      }
+      viewModel.refreshPreflightState()
       return
     }
     permissionRequestInFlight = true
     PermissionsHelper.markPermissionRequestAttempted(this)
     permissionLauncher.launch(permissions.toTypedArray())
-  }
-
-  private fun requestBackgroundLocationPermission() {
-    if (!PermissionsHelper.requiresBackgroundLocationForContinuousScan()) {
-      viewModel.refreshPreflightState()
-      return
-    }
-    DebugLog.log("Requesting background location permission for continuous scanning")
-    permissionRequestInFlight = true
-    PermissionsHelper.markBackgroundLocationRequestAttempted(this)
-    backgroundLocationPermissionLauncher.launch(Manifest.permission.ACCESS_BACKGROUND_LOCATION)
   }
 
   private fun repairPermissions() {
